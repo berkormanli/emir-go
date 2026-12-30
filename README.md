@@ -2,7 +2,7 @@
 
 Build command-line tools and full-screen terminal apps in Go. The Go port of [emir](https://github.com/berkormanli/emir), keeping the same component-driven mental model, pure `Render() string` contract, and minimal dependencies.
 
-> **Status:** Phase 3 (`v0.3.0`) — `cli`, `tui`, `widgets` (including viewers & virtualized list), `forms`, `charts`, and `hybrid`.
+> **Status:** `v0.4.0` — all 4 roadmap phases complete (`cli`, `tui`, `widgets`, `forms`, `charts`, `hybrid`, parity test vectors, `api.json`, benchmarks, and cross-platform CI).
 
 ## Install
 
@@ -14,16 +14,16 @@ Requires Go 1.26+.
 
 ## Packages
 
-Mirrors `emir`'s subpath exports:
+Mirrors `emir`'s subpath exports (machine-readable manifest: [`api.json`](api.json), summary: [`capabilities.json`](capabilities.json)):
 
-| Package | Status | Description |
-|---|---|---|
-| `github.com/berkormanli/emir-go/cli` | Phase 1 | `CLI`, `Command`, `Option`, `Values`, short/long/combined flags, `--` passthrough, generated help & version output |
-| `github.com/berkormanli/emir-go/tui` | Phase 1 | `TUI`, `TerminalController`, ANSI & grapheme-width helpers (`SliceVisible`), `ScreenBuffer` diff renderer, `InputEvent` parser, `FocusManager`, `ThemeManager`, `Box`, `Flex`, `Grid`, `Text`, `Button`, `KeyHints`, `Spinner`, `ProgressBar` |
-| `github.com/berkormanli/emir-go/widgets` | Phase 2–3 | `Menu`, `Modal`, `Dialog`, `Table`, `ScrollView`, `TabBar`, `StatusBar`, `SplitPane`, `Tree`, `FilePicker`, `CommandPalette`, `ToastManager`/`ToastView`, `LogViewer`, `VirtualizedList`, `MarkdownView`, `DiffView`, `JSONViewer` |
-| `github.com/berkormanli/emir-go/forms` | Phase 2–3 | `Form`, `TextInput`, `PasswordInput`, `NumberInput`, `SelectField`, `CheckboxField`, `TextArea`, `MultiSelect`, `Autocomplete` |
-| `github.com/berkormanli/emir-go/charts` | Phase 3 | `Sparkline`, `BarChart`, `LineChart`, `GaugeChart`, `Heatmap`, `ScatterChart`, `StackedAreaChart`, `StreamingChart` |
-| `github.com/berkormanli/emir-go/hybrid` | Phase 2 | `HybridCLI`, concurrency-safe `State` (`GetAs[T]`), `MenuCommand`, `FormCommand`, `TableCommand`, `ProgressCommand`, `WizardCommand`, `ConfirmCommand` |
+| Package | Description |
+|---|---|
+| `github.com/berkormanli/emir-go/cli` | `CLI`, `Command`, `Option`, `Values`, short/long/combined flags, `--` passthrough, generated help & version output |
+| `github.com/berkormanli/emir-go/tui` | `TUI`, `TerminalController`, ANSI & grapheme-width helpers (`SliceVisible`), `ScreenBuffer` diff renderer, `InputEvent` parser, `FocusManager`, `ThemeManager`, `Box`, `Flex`, `Grid`, `Text`, `Button`, `KeyHints`, `Spinner`, `ProgressBar` |
+| `github.com/berkormanli/emir-go/widgets` | `Menu`, `Modal`, `Dialog`, `Table`, `ScrollView`, `TabBar`, `StatusBar`, `SplitPane`, `Tree`, `FilePicker`, `CommandPalette`, `ToastManager`/`ToastView`, `LogViewer`, `VirtualizedList`, `MarkdownView`, `DiffView`, `JSONViewer` |
+| `github.com/berkormanli/emir-go/forms` | `Form`, `TextInput`, `PasswordInput`, `NumberInput`, `SelectField`, `CheckboxField`, `TextArea`, `MultiSelect`, `Autocomplete` |
+| `github.com/berkormanli/emir-go/charts` | `Sparkline`, `BarChart`, `LineChart`, `GaugeChart`, `Heatmap`, `ScatterChart`, `StackedAreaChart`, `StreamingChart` |
+| `github.com/berkormanli/emir-go/hybrid` | `HybridCLI`, concurrency-safe `State` (`GetAs[T]`), `MenuCommand`, `FormCommand`, `TableCommand`, `ProgressCommand`, `WizardCommand`, `ConfirmCommand` |
 
 ## Dependencies
 
@@ -40,20 +40,25 @@ go run ./examples/hybrid-demo -i
 go run ./examples/dashboard-demo
 ```
 
-## Testing
+## Testing, Parity & Tooling
 
 ```bash
-go vet ./...
-go test -race -v ./...
-GOOS=windows GOARCH=amd64 go build ./...
+make vet            # go vet ./...
+make test           # go test -race -v ./...
+make api-surface    # regenerate api.json via cmd/apisurface
+make api-check      # verify api.json is up to date
+make bench          # run parity/bench_test.go benchmarks
+make cross-build    # GOOS=windows GOARCH=amd64 go build ./...
 ```
+
+Shared cross-language test vectors live in `parity/vectors/*.json` (`cli_cases.json`, `input_cases.json`, `ansi_screen_cases.json`, `layout_cases.json`) and are executed by `parity/parity_test.go`.
 
 ## Roadmap
 
 - **Phase 1 (`v0.1.0`)**: `cli` + `tui` runtime + `Box`/`Flex`/`Grid`/`Text`/`Button`/`KeyHints`/`Spinner`/`ProgressBar`
 - **Phase 2 (`v0.2.0`)**: `widgets` (core) + `forms` (core) + `hybrid`
 - **Phase 3 (`v0.3.0`)**: Advanced widgets, viewers (`MarkdownView`, `DiffView`, `JSONViewer`), advanced form controls, and `charts`
-- **Phase 4**: Shared cross-language parity test vectors with TypeScript `emir` and generated `api.json`
+- **Phase 4 (`v0.4.0`)**: Shared cross-language parity test vectors, `cmd/apisurface` + `api.json`, benchmarks, `Makefile`, and GitHub Actions CI
 
 ## License
 

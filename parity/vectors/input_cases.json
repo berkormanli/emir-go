@@ -1,0 +1,47 @@
+{
+  "keys": [
+    {"name": "enter cr", "raw": "\r", "key": "enter"},
+    {"name": "enter lf", "raw": "\n", "key": "enter"},
+    {"name": "tab", "raw": "\t", "key": "tab"},
+    {"name": "shift+tab", "raw": "\u001b[Z", "key": "tab", "shift": true},
+    {"name": "backspace del", "raw": "\u007f", "key": "backspace"},
+    {"name": "space", "raw": " ", "key": "space"},
+    {"name": "escape", "raw": "\u001b", "key": "escape"},
+    {"name": "arrow up", "raw": "\u001b[A", "key": "up"},
+    {"name": "arrow down", "raw": "\u001b[B", "key": "down"},
+    {"name": "arrow right", "raw": "\u001b[C", "key": "right"},
+    {"name": "arrow left", "raw": "\u001b[D", "key": "left"},
+    {"name": "ss3 up", "raw": "\u001bOA", "key": "up"},
+    {"name": "ss3 down", "raw": "\u001bOB", "key": "down"},
+    {"name": "home", "raw": "\u001b[H", "key": "home"},
+    {"name": "end", "raw": "\u001b[F", "key": "end"},
+    {"name": "pageup", "raw": "\u001b[5~", "key": "pageup"},
+    {"name": "pagedown", "raw": "\u001b[6~", "key": "pagedown"},
+    {"name": "delete", "raw": "\u001b[3~", "key": "delete"},
+    {"name": "f1 ss3", "raw": "\u001bOP", "key": "f1"},
+    {"name": "f5", "raw": "\u001b[15~", "key": "f5"},
+    {"name": "ctrl+up", "raw": "\u001b[1;5A", "key": "up", "ctrl": true},
+    {"name": "ctrl+shift+delete", "raw": "\u001b[3;6~", "key": "delete", "ctrl": true, "shift": true},
+    {"name": "ctrl+c", "raw": "\u0003", "key": "c", "ctrl": true},
+    {"name": "ctrl+s", "raw": "\u0013", "key": "s", "ctrl": true},
+    {"name": "alt+k", "raw": "\u001bk", "key": "k", "alt": true},
+    {"name": "utf8 turkish", "raw": "ş", "key": "ş"},
+    {"name": "uppercase letter", "raw": "Q", "key": "Q", "shift": true}
+  ],
+  "combos": [
+    {"input": "Shift+Ctrl+ArrowUp", "want": "ctrl+shift+up"},
+    {"input": "Cmd+Alt+Esc", "want": "ctrl+alt+escape"},
+    {"input": "Option+PgDn", "want": "alt+pagedown"},
+    {"input": "Control+Return", "want": "ctrl+enter"}
+  ],
+  "mouse": [
+    {"name": "sgr left press", "raw": "\u001b[<0;12;6M", "x": 11, "y": 5, "button": "left", "action": "press"},
+    {"name": "sgr left release", "raw": "\u001b[<0;12;6m", "x": 11, "y": 5, "button": "left", "action": "release"},
+    {"name": "sgr wheel up", "raw": "\u001b[<64;3;4M", "x": 2, "y": 3, "button": "wheel-up", "action": "scroll"},
+    {"name": "sgr wheel down", "raw": "\u001b[<65;3;4M", "x": 2, "y": 3, "button": "wheel-down", "action": "scroll"}
+  ],
+  "paste": [
+    {"name": "complete paste", "raw": "\u001b[200~hello world\u001b[201~", "text": "hello world", "rest": ""},
+    {"name": "split paste holds rest", "raw": "\u001b[200~partial", "text": "", "rest": "\u001b[200~partial"}
+  ]
+}

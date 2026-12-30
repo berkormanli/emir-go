@@ -1,0 +1,85 @@
+[
+  {
+    "name": "basic long and short flags",
+    "args": ["build", "--out", "dist", "-w"],
+    "wantArgs": [],
+    "wantOpts": {"out": "dist", "watch": true, "cache": true}
+  },
+  {
+    "name": "inline equals value",
+    "args": ["build", "--out=release", "--cache=false"],
+    "wantArgs": [],
+    "wantOpts": {"out": "release", "cache": false}
+  },
+  {
+    "name": "negated bool flag",
+    "args": ["build", "--no-cache"],
+    "wantArgs": [],
+    "wantOpts": {"out": "bin", "cache": false}
+  },
+  {
+    "name": "combined short flags",
+    "args": ["build", "-wa"],
+    "wantArgs": [],
+    "wantOpts": {"watch": true, "all": true, "out": "bin"}
+  },
+  {
+    "name": "combined short flags with attached value",
+    "args": ["build", "-wodist"],
+    "wantArgs": [],
+    "wantOpts": {"watch": true, "out": "dist"}
+  },
+  {
+    "name": "combined short flags with next-arg value",
+    "args": ["build", "-wo", "target"],
+    "wantArgs": [],
+    "wantOpts": {"watch": true, "out": "target"}
+  },
+  {
+    "name": "passthrough terminator protects help and flags",
+    "args": ["build", "src", "--", "-h", "--unknown", "end"],
+    "wantArgs": ["src", "-h", "--unknown", "end"],
+    "wantOpts": {"out": "bin"}
+  },
+  {
+    "name": "leading global flags",
+    "args": ["-q", "--config=prod.yaml", "build"],
+    "wantArgs": [],
+    "wantOpts": {"quiet": true, "config": "prod.yaml", "out": "bin"}
+  },
+  {
+    "name": "multiple option accumulation",
+    "args": ["build", "-t", "v1", "--tag=latest", "-t", "linux"],
+    "wantArgs": [],
+    "wantTags": ["v1", "latest", "linux"]
+  },
+  {
+    "name": "defaults applied when omitted",
+    "args": ["build"],
+    "wantArgs": [],
+    "wantOpts": {"out": "bin", "config": "default.yaml", "cache": true}
+  },
+  {
+    "name": "strict unknown long flag error",
+    "strict": true,
+    "args": ["build", "--does-not-exist"],
+    "wantErrContains": "Unknown option: --does-not-exist"
+  },
+  {
+    "name": "strict unknown short flag error",
+    "strict": true,
+    "args": ["build", "-z"],
+    "wantErrContains": "Unknown option: -z"
+  },
+  {
+    "name": "missing required option error",
+    "requireEnv": true,
+    "args": ["build"],
+    "wantErrContains": "Missing required option: --env"
+  },
+  {
+    "name": "unknown command error",
+    "args": ["unknowncmd"],
+    "wantErrContains": "Unknown command: unknowncmd"
+  }
+]
