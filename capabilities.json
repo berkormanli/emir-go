@@ -1,12 +1,12 @@
 {
   "name": "emir-go",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Build command-line tools and full-screen terminal apps in Go. Idiomatic Go port of emir.",
   "license": "MIT",
   "module": "github.com/berkormanli/emir-go",
   "status": {
     "stage": "early-development",
-    "phase": 1,
+    "phase": 2,
     "apiStability": "experimental"
   },
   "runtime": {
@@ -32,14 +32,47 @@
         "Component", "BaseComponent", "Container", "MarginProvider", "RenderOriginProvider", "ScreenSizeAware",
         "Box", "Flex", "Grid", "Text", "Button", "KeyHints", "Spinner", "ProgressBar",
         "ParseInputSequence", "NormalizeKeyCombo", "EventToKeyCombo",
-        "StripANSI", "VisibleLength", "Truncate", "PadEnd", "Fit", "FitFrame", "WrapText"
+        "StripANSI", "VisibleLength", "Truncate", "PadEnd", "Fit", "FitFrame", "SliceVisible", "WrapText"
+      ]
+    },
+    "widgets": {
+      "stability": "public",
+      "summary": "Interactive Menu (submenus, breadcrumbs, shortcuts), Modal, Dialog (alert/confirm/prompt), Table (sorting, selection), and ScrollView.",
+      "exports": [
+        "Menu", "MenuItem", "MenuOptions",
+        "Modal", "ModalOptions",
+        "Dialog", "DialogType", "DialogButtonsPreset", "DialogButton", "DialogResult", "DialogOptions",
+        "Table", "TableColumn", "TableOptions", "SortDirection",
+        "ScrollView", "ScrollViewOptions"
+      ]
+    },
+    "forms": {
+      "stability": "public",
+      "summary": "Validated Form container and field controls: TextInput, PasswordInput, NumberInput, SelectField, and CheckboxField.",
+      "exports": [
+        "Form", "FormData", "FormOptions",
+        "Field", "BaseField", "FieldType", "ValidationRule",
+        "TextInput", "TextInputOptions",
+        "PasswordInput", "PasswordInputOptions",
+        "NumberInput", "NumberInputOptions",
+        "SelectField", "SelectOption", "SelectFieldOptions",
+        "CheckboxField", "CheckboxFieldOptions"
+      ]
+    },
+    "hybrid": {
+      "stability": "public",
+      "summary": "HybridCLI combining CLI and TUI modes with -i/--interactive, concurrency-safe State, automatic non-TTY fallback, and ready-made TUI commands.",
+      "exports": [
+        "HybridCLI", "CLIMode", "Options", "Context", "TUICommand",
+        "State", "GetAs",
+        "MenuCommand", "FormCommand", "TableCommand", "ProgressCommand", "ConfirmCommand", "WizardCommand", "WizardStep"
       ]
     }
   },
   "limitations": [
-    "TUI.Run requires a TTY on both stdin and stdout and a TERM other than dumb or unknown.",
+    "TUI.Run requires a TTY on both stdin and stdout and a TERM other than dumb or unknown; HybridCLI falls back to CLI mode when no TTY is present.",
     "Ctrl+Z suspend is not available on Windows.",
     "Mouse reporting is off by default (Options{Mouse: true}) and requires a terminal supporting SGR mouse events.",
-    "Phase 2 (hybrid, forms, Menu/Dialog/Modal/Table/ScrollView) and Phase 3 (advanced widgets, viewers, charts) are planned."
+    "Phase 3 (advanced widgets, viewers, charts) and Phase 4 (parity test vectors, generated api.json) are planned."
   ]
 }

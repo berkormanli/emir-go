@@ -71,3 +71,20 @@ func TestFitFrameAndWrapText(t *testing.T) {
 		t.Fatalf("longWord wrap mismatch: %v", longWord)
 	}
 }
+
+func TestSliceVisible(t *testing.T) {
+	colored := tui.SetForegroundColor(1) + "hello world" + tui.Reset()
+	got := tui.SliceVisible(colored, 3, 5)
+	if tui.StripANSI(got) != "lo wo" {
+		t.Fatalf("SliceVisible(colored, 3, 5) = %q, want %q", tui.StripANSI(got), "lo wo")
+	}
+	if !strings.HasPrefix(got, tui.SetForegroundColor(1)) || !strings.HasSuffix(got, tui.Reset()) {
+		t.Fatalf("SliceVisible should preserve active SGR and reset: %q", got)
+	}
+
+	// Wide char split at startCol becomes a leading space.
+	wide := tui.SliceVisible("你好世界", 1, 4)
+	if tui.VisibleLength(wide) != 4 || wide != " 好 " {
+		t.Fatalf("SliceVisible(wide, 1, 4) = %q (w=%d), want %q", wide, tui.VisibleLength(wide), " 好 ")
+	}
+}
