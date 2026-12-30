@@ -13,11 +13,14 @@ import (
 type FieldType string
 
 const (
-	FieldText     FieldType = "text"
-	FieldPassword FieldType = "password"
-	FieldNumber   FieldType = "number"
-	FieldSelect   FieldType = "select"
-	FieldCheckbox FieldType = "checkbox"
+	FieldText         FieldType = "text"
+	FieldPassword     FieldType = "password"
+	FieldNumber       FieldType = "number"
+	FieldSelect       FieldType = "select"
+	FieldCheckbox     FieldType = "checkbox"
+	FieldTextArea     FieldType = "textarea"
+	FieldMultiSelect  FieldType = "multiselect"
+	FieldAutocomplete FieldType = "autocomplete"
 )
 
 // ValidationRule defines a custom validation predicate and error message.
