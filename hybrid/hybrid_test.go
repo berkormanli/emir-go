@@ -8,6 +8,7 @@ import (
 
 	"github.com/berkormanli/emir-go/cli"
 	"github.com/berkormanli/emir-go/hybrid"
+	"github.com/berkormanli/emir-go/widgets"
 )
 
 type stubTUICommand struct {
@@ -100,5 +101,12 @@ func TestHybridCLIDispatchAndFallback(t *testing.T) {
 	}
 	if !tuiCmd.called {
 		t.Fatal("expected ModeAuto to dispatch TUICommand on TTY")
+	}
+
+	fsCmd := hybrid.NewFileSelectorCommand("pick", "Pick a file", widgets.FilePickerOptions{
+		Extensions: []string{".go"},
+	}, nil)
+	if fsCmd.Name() != "pick" || fsCmd.Description() != "Pick a file" {
+		t.Fatalf("unexpected FileSelectorCommand metadata: %s / %s", fsCmd.Name(), fsCmd.Description())
 	}
 }

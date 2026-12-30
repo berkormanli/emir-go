@@ -21,6 +21,8 @@ const (
 	FieldTextArea     FieldType = "textarea"
 	FieldMultiSelect  FieldType = "multiselect"
 	FieldAutocomplete FieldType = "autocomplete"
+	FieldDate         FieldType = "date"
+	FieldColor        FieldType = "color"
 )
 
 // ValidationRule defines a custom validation predicate and error message.

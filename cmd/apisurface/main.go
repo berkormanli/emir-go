@@ -24,7 +24,7 @@ import (
 const (
 	modulePath = "github.com/berkormanli/emir-go"
 	moduleName = "emir-go"
-	version    = "0.4.0"
+	version    = "0.4.1"
 )
 
 type packageSpec struct {

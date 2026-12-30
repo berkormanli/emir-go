@@ -9,16 +9,18 @@ Machine-readable companions: [`api.json`](api.json) (every exported symbol acros
 ```text
 cli/            CLI, Command, Option, Values, flag parsing, help/version output
 tui/            TUI runtime, TerminalController, ANSI/width utils, ScreenBuffer,
-                InputEvent parser, FocusManager, ThemeManager, layout & primitives
+                InputEvent parser, FocusManager, ThemeManager, layout, TaskList & primitives
 widgets/        Menu, Modal, Dialog, Table, ScrollView, TabBar, StatusBar,
                 SplitPane, Tree, FilePicker, CommandPalette, ToastManager/ToastView,
-                LogViewer, VirtualizedList, MarkdownView, DiffView, JSONViewer
+                LogViewer, VirtualizedList/Table/Log, Window, WindowManager,
+                Accordion, Breadcrumb, Sidebar, DraggableList,
+                MarkdownView, DiffView, JSONViewer
 forms/          Form, Field, TextInput, PasswordInput, NumberInput, SelectField,
-                CheckboxField, TextArea, MultiSelect, Autocomplete
+                CheckboxField, TextArea, MultiSelect, Autocomplete, DatePicker, ColorPicker
 charts/         Sparkline, BarChart, LineChart, GaugeChart, Heatmap, ScatterChart,
                 StackedAreaChart, StreamingChart
 hybrid/         HybridCLI, State (GetAs[T]), MenuCommand, FormCommand, TableCommand,
-                ProgressCommand, WizardCommand, ConfirmCommand
+                ProgressCommand, WizardCommand, ConfirmCommand, FileSelectorCommand
 cmd/apisurface/ Generates and verifies api.json using go/parser + go/ast
 parity/         JSON parity test vectors, headless E2E tests, API checks, benchmarks
 examples/       Runnable demos (cli-demo, tui-demo, hybrid-demo, dashboard-demo)
