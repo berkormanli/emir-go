@@ -351,3 +351,47 @@ func (c *WizardCommand) Execute(ctx context.Context, _ []string, hctx *Context) 
 	}
 	return nil
 }
+
+// ---------------------------------------------------------------------------
+// FileSelectorCommand
+// ---------------------------------------------------------------------------
+
+// FileSelectorCommand opens an interactive widgets.FilePicker and invokes
+// OnSelect with the chosen entry after the TUI exits.
+type FileSelectorCommand struct {
+	baseTUICommand
+	Options  widgets.FilePickerOptions
+	OnSelect func(entry widgets.FileEntry, hctx *Context) error
+}
+
+// NewFileSelectorCommand creates a FileSelectorCommand.
+func NewFileSelectorCommand(name, description string, opts widgets.FilePickerOptions, onSelect func(widgets.FileEntry, *Context) error) *FileSelectorCommand {
+	return &FileSelectorCommand{
+		baseTUICommand: baseTUICommand{name: name, description: description},
+		Options:        opts,
+		OnSelect:       onSelect,
+	}
+}
+
+func (c *FileSelectorCommand) Execute(ctx context.Context, _ []string, hctx *Context) error {
+	app := hctx.CreateTUI(c.name)
+	var chosen *widgets.FileEntry
+	opts := c.Options
+	if opts.Title == "" {
+		opts.Title = c.description
+	}
+	opts.OnSelect = func(e widgets.FileEntry) {
+		copyEntry := e
+		chosen = &copyEntry
+		app.Stop()
+	}
+	fp := widgets.NewFilePicker("command-file-picker", opts)
+	app.SetRootComponent(fp, tui.RootOptions{Fill: tui.BoolPtr(true)})
+	if err := app.Run(ctx); err != nil {
+		return err
+	}
+	if chosen != nil && c.OnSelect != nil {
+		return c.OnSelect(*chosen, hctx)
+	}
+	return nil
+}

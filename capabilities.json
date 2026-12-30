@@ -1,6 +1,6 @@
 {
   "name": "emir-go",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Build command-line tools and full-screen terminal apps in Go. Idiomatic Go port of emir.",
   "license": "MIT",
   "module": "github.com/berkormanli/emir-go",
@@ -30,7 +30,7 @@
         "TUI", "Options", "RootOptions", "RenderMode",
         "TerminalController", "ScreenBuffer", "FocusManager", "ThemeManager",
         "Component", "BaseComponent", "Container", "MarginProvider", "RenderOriginProvider", "ScreenSizeAware",
-        "Box", "Flex", "Grid", "Text", "Button", "KeyHints", "Spinner", "ProgressBar",
+        "Box", "Flex", "Grid", "Text", "Button", "KeyHints", "Spinner", "ProgressBar", "TaskList",
         "ParseInputSequence", "NormalizeKeyCombo", "EventToKeyCombo",
         "StripANSI", "VisibleLength", "Truncate", "PadEnd", "Fit", "FitFrame", "SliceVisible", "WrapText"
       ]
@@ -55,7 +55,14 @@
         "VirtualizedList", "VirtualizedListOptions",
         "MarkdownView", "MarkdownViewOptions",
         "DiffViewMode", "DiffLineType", "DiffLine", "DiffHunk", "DiffViewOptions", "ComputeLineDiff", "DiffView",
-        "JSONViewer", "JSONViewerOptions"
+        "JSONViewer", "JSONViewerOptions",
+        "Window", "WindowState", "WindowOptions", "WindowManager", "WindowManagerOptions",
+        "Accordion", "AccordionItem", "AccordionOptions",
+        "Breadcrumb", "BreadcrumbItem", "BreadcrumbOptions",
+        "Sidebar", "SidebarItem", "SidebarOptions",
+        "DraggableList", "DraggableListItem", "DraggableListOptions",
+        "VirtualizedTable", "VirtualizedTableOptions",
+        "VirtualizedLog", "VirtualizedLogOptions"
       ]
     },
     "forms": {
@@ -71,7 +78,9 @@
         "CheckboxField", "CheckboxFieldOptions",
         "TextArea", "TextAreaOptions",
         "MultiSelect", "MultiSelectOptions",
-        "Autocomplete", "AutocompleteOptions"
+        "Autocomplete", "AutocompleteOptions",
+        "DatePicker", "DatePickerOptions",
+        "ColorPicker", "ColorPickerOptions", "ColorValue"
       ]
     },
     "charts": {
@@ -95,7 +104,7 @@
       "exports": [
         "HybridCLI", "CLIMode", "Options", "Context", "TUICommand",
         "State", "GetAs",
-        "MenuCommand", "FormCommand", "TableCommand", "ProgressCommand", "ConfirmCommand", "WizardCommand", "WizardStep"
+        "MenuCommand", "FormCommand", "TableCommand", "ProgressCommand", "ConfirmCommand", "WizardCommand", "WizardStep", "FileSelectorCommand"
       ]
     }
   },
