@@ -243,6 +243,11 @@ func (t *TUI) Stop() {
 	}
 }
 
+// IsRunning reports whether the TUI event loop is currently active.
+func (t *TUI) IsRunning() bool {
+	return t.isRunning()
+}
+
 func (t *TUI) isRunning() bool {
 	t.mu.Lock()
 	defer t.mu.Unlock()

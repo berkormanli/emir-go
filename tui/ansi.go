@@ -215,6 +215,80 @@ func Fit(text string, width int) string {
 	return PadEnd(Truncate(text, width, ""), width)
 }
 
+// SliceVisible slices text by visible terminal columns [startCol, startCol+width),
+// preserving ANSI SGR escape sequences and handling wide graphemes cleanly.
+func SliceVisible(text string, startCol, width int) string {
+	if width <= 0 {
+		return ""
+	}
+	if startCol <= 0 {
+		return Truncate(text, width, "")
+	}
+
+	endCol := startCol + width
+	col := 0
+	activeSGR := ""
+	started := false
+	var out strings.Builder
+	i := 0
+
+	for i < len(text) && col < endCol {
+		if text[i] == '\x1b' {
+			if loc := ansiPrefixPattern.FindStringIndex(text[i:]); loc != nil {
+				seq := text[i : i+loc[1]]
+				if started {
+					out.WriteString(seq)
+				} else if m := sgrPrefixPattern.FindStringSubmatch(seq); m != nil {
+					if m[1] == "" || m[1] == "0" {
+						activeSGR = ""
+					} else {
+						activeSGR += seq
+					}
+				}
+				i += loc[1]
+				continue
+			}
+		}
+
+		nextEsc := strings.IndexByte(text[i:], '\x1b')
+		var chunk string
+		if nextEsc == -1 {
+			chunk = text[i:]
+			i = len(text)
+		} else {
+			chunk = text[i : i+nextEsc]
+			i += nextEsc
+		}
+
+		g := uniseg.NewGraphemes(chunk)
+		for g.Next() && col < endCol {
+			ch := g.Str()
+			cw := g.Width()
+			if col+cw > startCol {
+				if !started {
+					started = true
+					if activeSGR != "" {
+						out.WriteString(activeSGR)
+					}
+				}
+				if col < startCol && cw == 2 {
+					out.WriteByte(' ')
+				} else if col+cw > endCol {
+					out.WriteByte(' ')
+				} else {
+					out.WriteString(ch)
+				}
+			}
+			col += cw
+		}
+	}
+
+	if started && activeSGR != "" {
+		out.WriteString(Reset())
+	}
+	return out.String()
+}
+
 // FitFrame returns a string with exactly height lines, each exactly width
 // visible terminal columns wide.
 func FitFrame(lines []string, width, height int) string {
