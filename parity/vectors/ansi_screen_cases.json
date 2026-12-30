@@ -1,0 +1,26 @@
+{
+  "strip": [
+    {"input": "\u001b[32mhello\u001b[0m", "want": "hello"},
+    {"input": "\u001b[1;38;2;255;0;0mbold\u001b[0m text", "want": "bold text"},
+    {"input": "plain", "want": "plain"}
+  ],
+  "visibleWidth": [
+    {"input": "hello", "want": 5},
+    {"input": "\u001b[31mhello\u001b[0m", "want": 5},
+    {"input": "你好", "want": 4},
+    {"input": "a👍b", "want": 4}
+  ],
+  "truncate": [
+    {"input": "hello world", "maxWidth": 8, "ellipsis": "…", "wantPlain": "hello w…"},
+    {"input": "你好世界", "maxWidth": 5, "ellipsis": "", "wantPlain": "你好"}
+  ],
+  "fit": [
+    {"input": "hi", "width": 5, "wantPlain": "hi   "},
+    {"input": "abcdef", "width": 4, "wantPlain": "abcd"},
+    {"input": "你好世界", "width": 5, "wantPlain": "你好 "}
+  ],
+  "sliceVisible": [
+    {"input": "hello world", "start": 3, "width": 5, "wantPlain": "lo wo"},
+    {"input": "你好世界", "start": 1, "width": 4, "wantPlain": " 好 "}
+  ]
+}

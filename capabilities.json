@@ -1,12 +1,12 @@
 {
   "name": "emir-go",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Build command-line tools and full-screen terminal apps in Go. Idiomatic Go port of emir.",
   "license": "MIT",
   "module": "github.com/berkormanli/emir-go",
   "status": {
-    "stage": "early-development",
-    "phase": 3,
+    "stage": "complete-foundation",
+    "phase": 4,
     "apiStability": "experimental"
   },
   "runtime": {
@@ -102,7 +102,6 @@
   "limitations": [
     "TUI.Run requires a TTY on both stdin and stdout and a TERM other than dumb or unknown; HybridCLI falls back to CLI mode when no TTY is present.",
     "Ctrl+Z suspend is not available on Windows.",
-    "Mouse reporting is off by default (Options{Mouse: true}) and requires a terminal supporting SGR mouse events.",
-    "Phase 4 (cross-language parity test vectors and generated api.json) is planned."
+    "Mouse reporting is off by default (Options{Mouse: true}) and requires a terminal supporting SGR mouse events."
   ]
 }

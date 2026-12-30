@@ -1,0 +1,74 @@
+{
+  "flex": [
+    {
+      "name": "row equal grow with gap and border",
+      "width": 24,
+      "height": 5,
+      "direction": "row",
+      "border": true,
+      "gap": 2,
+      "items": [
+        {"naturalWidth": 5, "naturalHeight": 1, "grow": 1},
+        {"naturalWidth": 5, "naturalHeight": 1, "grow": 1}
+      ],
+      "want": [
+        {"x": 1, "y": 1, "width": 10, "height": 3},
+        {"x": 13, "y": 1, "width": 10, "height": 3}
+      ]
+    },
+    {
+      "name": "column grow weighted 1:2",
+      "width": 20,
+      "height": 10,
+      "direction": "column",
+      "border": false,
+      "gap": 1,
+      "items": [
+        {"naturalWidth": 10, "naturalHeight": 0, "grow": 1},
+        {"naturalWidth": 10, "naturalHeight": 0, "grow": 2}
+      ],
+      "want": [
+        {"x": 0, "y": 0, "width": 20, "height": 3},
+        {"x": 0, "y": 4, "width": 20, "height": 6}
+      ]
+    }
+  ],
+  "grid": [
+    {
+      "name": "mixed fixed and fr tracks with gap",
+      "width": 42,
+      "height": 7,
+      "columns": "10 1fr 2fr",
+      "rows": "2 1fr",
+      "columnGap": 1,
+      "rowGap": 1,
+      "items": [
+        {"col": 0, "row": 0, "colSpan": 1, "rowSpan": 1},
+        {"col": 1, "row": 0, "colSpan": 1, "rowSpan": 1},
+        {"col": 2, "row": 1, "colSpan": 1, "rowSpan": 1}
+      ],
+      "want": [
+        {"x": 0, "y": 0, "width": 10, "height": 2},
+        {"x": 11, "y": 0, "width": 10, "height": 2},
+        {"x": 22, "y": 3, "width": 20, "height": 4}
+      ]
+    },
+    {
+      "name": "percentage and fr with span",
+      "width": 40,
+      "height": 6,
+      "columns": "25% 1fr 1fr",
+      "rows": "3 3",
+      "columnGap": 0,
+      "rowGap": 0,
+      "items": [
+        {"col": 0, "row": 0, "colSpan": 2, "rowSpan": 1},
+        {"col": 2, "row": 0, "colSpan": 1, "rowSpan": 2}
+      ],
+      "want": [
+        {"x": 0, "y": 0, "width": 25, "height": 3},
+        {"x": 25, "y": 0, "width": 15, "height": 6}
+      ]
+    }
+  ]
+}
