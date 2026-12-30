@@ -1,12 +1,12 @@
 {
   "name": "emir-go",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Build command-line tools and full-screen terminal apps in Go. Idiomatic Go port of emir.",
   "license": "MIT",
   "module": "github.com/berkormanli/emir-go",
   "status": {
     "stage": "early-development",
-    "phase": 2,
+    "phase": 3,
     "apiStability": "experimental"
   },
   "runtime": {
@@ -37,18 +37,30 @@
     },
     "widgets": {
       "stability": "public",
-      "summary": "Interactive Menu (submenus, breadcrumbs, shortcuts), Modal, Dialog (alert/confirm/prompt), Table (sorting, selection), and ScrollView.",
+      "summary": "Interactive widgets, navigation, productivity tools, virtualized lists, and zero-dependency Markdown/Diff/JSON viewers.",
       "exports": [
         "Menu", "MenuItem", "MenuOptions",
         "Modal", "ModalOptions",
         "Dialog", "DialogType", "DialogButtonsPreset", "DialogButton", "DialogResult", "DialogOptions",
         "Table", "TableColumn", "TableOptions", "SortDirection",
-        "ScrollView", "ScrollViewOptions"
+        "ScrollView", "ScrollViewOptions",
+        "Tab", "TabBar", "TabBarOptions",
+        "StatusItem", "StatusBar", "StatusBarOptions",
+        "SplitOrientation", "SplitPane", "SplitPaneOptions",
+        "TreeNode", "Tree", "TreeOptions",
+        "FileEntry", "FilePicker", "FilePickerOptions",
+        "PaletteCommand", "CommandPalette", "CommandPaletteOptions", "FormatShortcut",
+        "ToastType", "ToastMessage", "ToastManager", "ToastView",
+        "LogLevel", "LogEntry", "LogViewer", "LogViewerOptions",
+        "VirtualizedList", "VirtualizedListOptions",
+        "MarkdownView", "MarkdownViewOptions",
+        "DiffViewMode", "DiffLineType", "DiffLine", "DiffHunk", "DiffViewOptions", "ComputeLineDiff", "DiffView",
+        "JSONViewer", "JSONViewerOptions"
       ]
     },
     "forms": {
       "stability": "public",
-      "summary": "Validated Form container and field controls: TextInput, PasswordInput, NumberInput, SelectField, and CheckboxField.",
+      "summary": "Validated Form container and field controls including multi-line TextArea, MultiSelect, and Autocomplete.",
       "exports": [
         "Form", "FormData", "FormOptions",
         "Field", "BaseField", "FieldType", "ValidationRule",
@@ -56,7 +68,25 @@
         "PasswordInput", "PasswordInputOptions",
         "NumberInput", "NumberInputOptions",
         "SelectField", "SelectOption", "SelectFieldOptions",
-        "CheckboxField", "CheckboxFieldOptions"
+        "CheckboxField", "CheckboxFieldOptions",
+        "TextArea", "TextAreaOptions",
+        "MultiSelect", "MultiSelectOptions",
+        "Autocomplete", "AutocompleteOptions"
+      ]
+    },
+    "charts": {
+      "stability": "public",
+      "summary": "Terminal data visualization charts with ASCII fallback and thread-safe streaming ring buffer.",
+      "exports": [
+        "DataPoint", "XYPoint", "ChartOptions",
+        "Sparkline", "SparklineStyle", "SparklineOptions",
+        "BarChart", "BarOrientation", "BarStyle", "BarChartOptions",
+        "LineChart", "LineChartOptions",
+        "GaugeChart", "GaugeZone", "GaugeOptions",
+        "Heatmap", "HeatmapOptions",
+        "ScatterChart", "ScatterChartOptions",
+        "StackedAreaChart", "StackedAreaSeries", "StackedAreaOptions",
+        "StreamingChart", "StreamingChartOptions"
       ]
     },
     "hybrid": {
@@ -73,6 +103,6 @@
     "TUI.Run requires a TTY on both stdin and stdout and a TERM other than dumb or unknown; HybridCLI falls back to CLI mode when no TTY is present.",
     "Ctrl+Z suspend is not available on Windows.",
     "Mouse reporting is off by default (Options{Mouse: true}) and requires a terminal supporting SGR mouse events.",
-    "Phase 3 (advanced widgets, viewers, charts) and Phase 4 (parity test vectors, generated api.json) are planned."
+    "Phase 4 (cross-language parity test vectors and generated api.json) is planned."
   ]
 }
